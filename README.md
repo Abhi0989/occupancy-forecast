@@ -85,6 +85,25 @@ convolution block and a 1x1 head. Time is handled explicitly. Predicted frames a
 - **Ablation:** the table and charts from `results/ablation.csv`.
 - **Train a model:** choose model, difficulty, past frames and epochs, and train in the browser on CPU.
 
+### Screenshots
+All screenshots show models trained and evaluated on **synthetic data** (see Limitations).
+
+**Prediction viewer: inputs and ground truth.** The four past frames (t-3 to t-0) with the sensor noise of difficulty 2 (dropped cells and false hits), and the true future occupancy for t+1 to t+3.
+
+![Prediction viewer: past frames and ground truth](docs/prediction-viewer-inputs.png)
+
+**Prediction viewer: probabilities and error map.** Predicted probability for each future step and the error map (green = hit, red = false alarm, orange = missed), with the IoU of each step and its difference to the copy-last-frame baseline. Here: ConvLSTM trained on difficulty 2, scene 0. Note how the prediction becomes blurrier and the IoU falls with the horizon (0.328 at t+1, 0.310 at t+2, 0.147 at t+3).
+
+![Prediction viewer: predicted probability and error map](docs/prediction-viewer-error-map.png)
+
+**Metrics tab.** Held-out evaluation on 100 new synthetic scenes: IoU per horizon for the model and for the baseline, plus precision and recall. This run evaluates the ConvLSTM trained on difficulty 2 on difficulty 1 scenes, so it also shows how it behaves on a different difficulty. Recall is high at t+1 and falls with the horizon, while precision stays lower, so the model over-predicts occupied space.
+
+![Metrics: IoU per horizon, precision and recall](docs/metrics-tab.png)
+
+**Train a model tab.** Model, difficulty, number of past frames and epochs can be chosen and trained in the browser.
+
+![Train a model tab](docs/train-tab.png)
+
 ## 6. Quick start
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
