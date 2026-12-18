@@ -1,0 +1,8 @@
+torch
+numpy
+pandas
+matplotlib
+streamlit
+# Real nuScenes data is installed later, separately (the devkit does not build on Python 3.14):
+#   pip install nuscenes-devkit --no-deps
+#   pip install pyquaternion scipy shapely tqdm pillow opencv-python-headless scikit-learn fire cachetools descartes parameterized
